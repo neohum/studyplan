@@ -81,13 +81,20 @@ export default function Home() {
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">교시</label>
-            <input
-              type="number"
+            <select
               value={period}
               onChange={(e) => setPeriod(e.target.value)}
               className="w-full p-2 border border-gray-300 rounded"
               required
-            />
+            >
+              <option value="">교시 선택</option>
+              <option value="1">1교시</option>
+              <option value="2">2교시</option>
+              <option value="3">3교시</option>
+              <option value="4">4교시</option>
+              <option value="5">5교시</option>
+              <option value="6">6교시</option>
+            </select>
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">학습주제</label>
