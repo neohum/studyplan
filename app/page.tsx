@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 export default function Home() {
+  const [author, setAuthor] = useState("");
   const [subject, setSubject] = useState("");
   const [period, setPeriod] = useState("");
   const [topic, setTopic] = useState("");
@@ -14,6 +15,7 @@ export default function Home() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const data = {
+      author,
       subject,
       period: parseInt(period),
       topic,
@@ -32,6 +34,16 @@ export default function Home() {
       <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-2xl">
         <h1 className="text-2xl font-bold mb-6 text-center">수업 계획 입력</h1>
         <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-sm font-medium mb-1">작성자</label>
+            <input
+              type="text"
+              value={author}
+              onChange={(e) => setAuthor(e.target.value)}
+              className="w-full p-2 border border-gray-300 rounded"
+              required
+            />
+          </div>
           <div>
             <label className="block text-sm font-medium mb-1">과목</label>
             <input
