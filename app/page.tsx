@@ -28,6 +28,37 @@ export default function Home() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Validation
+    if (!author.trim()) {
+      Swal.fire("오류", "작성자를 입력해주세요.", "error");
+      return;
+    }
+    if (!subject) {
+      Swal.fire("오류", "과목을 선택해주세요.", "error");
+      return;
+    }
+    if (!period) {
+      Swal.fire("오류", "교시를 선택해주세요.", "error");
+      return;
+    }
+    if (!topic.trim()) {
+      Swal.fire("오류", "학습주제를 입력해주세요.", "error");
+      return;
+    }
+    if (!lessonPlan.trim()) {
+      Swal.fire("오류", "수업계획을 입력해주세요.", "error");
+      return;
+    }
+    if (!teachingMethod.trim()) {
+      Swal.fire("오류", "수업 실행 방법을 입력해주세요.", "error");
+      return;
+    }
+    if (!expectedOutcomes.trim()) {
+      Swal.fire("오류", "수업 결과물 예측을 입력해주세요.", "error");
+      return;
+    }
+
     const result = await Swal.fire({
       title: "제출 확인",
       text: "수업 계획을 제출하시겠습니까?",
