@@ -71,13 +71,24 @@ export default function Home() {
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">과목</label>
-            <input
-              type="text"
+            <select
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               className="w-full p-2 border border-gray-300 rounded"
               required
-            />
+            >
+              <option value="">과목 선택</option>
+              <option value="국어">국어</option>
+              <option value="수학">수학</option>
+              <option value="사회">사회</option>
+              <option value="과학">과학</option>
+              <option value="영어">영어</option>
+              <option value="미술">미술</option>
+              <option value="음악">음악</option>
+              <option value="체육">체육</option>
+              <option value="실과">실과</option>
+              <option value="도덕">도덕</option>
+            </select>
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">교시</label>
