@@ -91,7 +91,7 @@ export default function Home() {
         <h1 className="text-2xl font-bold mb-6 text-center">수업 계획 입력</h1>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium mb-1">작성자</label>
+            <label className="block text-sm font-medium mb-1">작성자 <span className="text-red-500">*</span></label>
             <input
               type="text"
               value={author}
@@ -101,7 +101,7 @@ export default function Home() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1">과목</label>
+            <label className="block text-sm font-medium mb-1">과목 <span className="text-red-500">*</span></label>
             <select
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
@@ -122,7 +122,7 @@ export default function Home() {
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1">교시</label>
+            <label className="block text-sm font-medium mb-1">교시 <span className="text-red-500">*</span></label>
             <select
               value={period}
               onChange={(e) => setPeriod(e.target.value)}
@@ -139,7 +139,7 @@ export default function Home() {
             </select>
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1">학습주제</label>
+            <label className="block text-sm font-medium mb-1">학습주제 <span className="text-red-500">*</span></label>
             <input
               type="text"
               value={topic}
@@ -158,7 +158,7 @@ export default function Home() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1">수업계획</label>
+            <label className="block text-sm font-medium mb-1">수업계획 <span className="text-red-500">*</span></label>
             <textarea
               value={lessonPlan}
               onChange={(e) => setLessonPlan(e.target.value)}
@@ -168,7 +168,7 @@ export default function Home() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1">수업 실행 방법</label>
+            <label className="block text-sm font-medium mb-1">수업 실행 방법 <span className="text-red-500">*</span></label>
             <textarea
               value={teachingMethod}
               onChange={(e) => setTeachingMethod(e.target.value)}
@@ -178,7 +178,7 @@ export default function Home() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1">수업 결과물 예측</label>
+            <label className="block text-sm font-medium mb-1">수업 결과물 예측 <span className="text-red-500">*</span></label>
             <textarea
               value={expectedOutcomes}
               onChange={(e) => setExpectedOutcomes(e.target.value)}
