@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Swal from "sweetalert2";
+import jsPDF from "jspdf";
 
 export default function Home() {
   const [author, setAuthor] = useState("");
@@ -24,6 +25,30 @@ export default function Home() {
     const value = e.target.value;
     setAuthor(value);
     localStorage.setItem("author", value);
+  };
+
+  const generatePDF = (data: any) => {
+    const doc = new jsPDF();
+    doc.setFontSize(16);
+    doc.text("학습 주제 분석", 20, 20);
+    doc.setFontSize(12);
+    doc.text(`작성자: ${data.author}`, 20, 40);
+    doc.text(`과목: ${data.subject}`, 20, 50);
+    doc.text(`교시: ${data.period}교시`, 20, 60);
+    doc.text(`학습주제: ${data.topic}`, 20, 70);
+    doc.text(`날짜: ${data.date}`, 20, 80);
+    doc.text("학습주제 분석 및 수업 계획:", 20, 100);
+    const lessonLines = doc.splitTextToSize(data.lessonPlan, 170);
+    doc.text(lessonLines, 20, 110);
+    let yPos = 110 + lessonLines.length * 5;
+    doc.text("수업 실행 방법:", 20, yPos + 10);
+    const methodLines = doc.splitTextToSize(data.teachingMethod, 170);
+    doc.text(methodLines, 20, yPos + 20);
+    yPos += 20 + methodLines.length * 5;
+    doc.text("수업 결과물 예측:", 20, yPos + 10);
+    const outcomeLines = doc.splitTextToSize(data.expectedOutcomes, 170);
+    doc.text(outcomeLines, 20, yPos + 20);
+    doc.save("학습_주제_분석.pdf");
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -81,7 +106,8 @@ export default function Home() {
       };
       console.log("Study Plan Submitted:", data);
       // Here you can save to a database or file
-      Swal.fire("제출 완료!", "수업 계획이 성공적으로 제출되었습니다.", "success");
+      generatePDF(data);
+      Swal.fire("제출 완료!", "수업 계획이 성공적으로 제출되었고 PDF가 다운로드됩니다.", "success");
     }
   };
 
