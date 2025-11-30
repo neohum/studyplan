@@ -1,0 +1,114 @@
+"use client";
+
+import { useState } from "react";
+
+export default function Home() {
+  const [subject, setSubject] = useState("");
+  const [period, setPeriod] = useState("");
+  const [topic, setTopic] = useState("");
+  const [lessonPlan, setLessonPlan] = useState("");
+  const [teachingMethod, setTeachingMethod] = useState("");
+  const [expectedOutcomes, setExpectedOutcomes] = useState("");
+  const [date] = useState(new Date().toLocaleString());
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const data = {
+      subject,
+      period: parseInt(period),
+      topic,
+      date,
+      lessonPlan,
+      teachingMethod,
+      expectedOutcomes,
+    };
+    console.log("Study Plan Submitted:", data);
+    // Here you can save to a database or file
+    alert("수업 계획이 제출되었습니다!");
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+      <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-2xl">
+        <h1 className="text-2xl font-bold mb-6 text-center">수업 계획 입력</h1>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-sm font-medium mb-1">과목</label>
+            <input
+              type="text"
+              value={subject}
+              onChange={(e) => setSubject(e.target.value)}
+              className="w-full p-2 border border-gray-300 rounded"
+              required
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium mb-1">교시</label>
+            <input
+              type="number"
+              value={period}
+              onChange={(e) => setPeriod(e.target.value)}
+              className="w-full p-2 border border-gray-300 rounded"
+              required
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium mb-1">학습주제</label>
+            <input
+              type="text"
+              value={topic}
+              onChange={(e) => setTopic(e.target.value)}
+              className="w-full p-2 border border-gray-300 rounded"
+              required
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium mb-1">날짜</label>
+            <input
+              type="text"
+              value={date}
+              readOnly
+              className="w-full p-2 border border-gray-300 rounded bg-gray-100"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium mb-1">수업계획</label>
+            <textarea
+              value={lessonPlan}
+              onChange={(e) => setLessonPlan(e.target.value)}
+              className="w-full p-2 border border-gray-300 rounded"
+              rows={4}
+              required
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium mb-1">수업 실행 방법</label>
+            <textarea
+              value={teachingMethod}
+              onChange={(e) => setTeachingMethod(e.target.value)}
+              className="w-full p-2 border border-gray-300 rounded"
+              rows={4}
+              required
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium mb-1">수업 결과물 예측</label>
+            <textarea
+              value={expectedOutcomes}
+              onChange={(e) => setExpectedOutcomes(e.target.value)}
+              className="w-full p-2 border border-gray-300 rounded"
+              rows={4}
+              required
+            />
+          </div>
+          <button
+            type="submit"
+            className="w-full bg-blue-500 text-white p-2 rounded hover:bg-blue-600"
+          >
+            제출
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}
