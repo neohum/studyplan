@@ -110,6 +110,15 @@ export default function Home() {
       // Here you can save to a database or file
       generatePDF(data);
       Swal.fire("제출 완료!", "수업 계획이 성공적으로 제출되었고 PDF가 다운로드됩니다.", "success");
+
+      // Reset form
+      setSubject("");
+      setPeriod("");
+      setTopic("");
+      setLessonPlan("1) \n2) \n3) \n추가 사항 입력");
+      setTeachingMethod("1) \n2) \n3) \n추가 사항 입력");
+      setExpectedOutcomes("1) \n2) \n3) \n추가 사항 입력");
+      setDate(new Date().toLocaleString());
     }
   };
 
