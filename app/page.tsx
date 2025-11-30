@@ -88,7 +88,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
       <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-2xl">
-        <h1 className="text-2xl font-bold mb-6 text-center">수업 계획 입력</h1>
+        <h1 className="text-2xl font-bold mb-6 text-center">학습 주제 분석</h1>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-sm font-medium mb-1">작성자 <span className="text-red-500">*</span></label>

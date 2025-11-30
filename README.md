@@ -1,6 +1,6 @@
-# Study Plan Web Service
+# 학습 주제 분석
 
-This is a Next.js project for a study plan web service where students can input subjects, periods, learning topics, with date automatically set to current time, and input lesson plans, teaching methods, and predicted outcomes.
+This is a Next.js project for a learning topic analysis web service where students can input subjects, periods, learning topics, with date automatically set to current time, and input lesson plans, teaching methods, and predicted outcomes.
 
 ## Getting Started
 

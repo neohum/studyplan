@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "수업 계획",
-  description: "학생들이 수업 계획을 입력할 수 있는 웹서비스",
+  title: "학습 주제 분석",
+  description: "학생들이 학습 주제를 분석할 수 있는 웹서비스",
   icons: {
     icon: "/favicon.svg",
   },
