@@ -46,16 +46,16 @@ export default function Home() {
       Swal.fire("오류", "학습주제를 입력해주세요.", "error");
       return;
     }
-    if (!lessonPlan.trim()) {
-      Swal.fire("오류", "수업계획을 입력해주세요.", "error");
+    if (!lessonPlan.trim() || lessonPlan.trim().length < 200) {
+      Swal.fire("오류", "학습주제 분석 및 수업 계획은 최소 200자 이상 입력해주세요.", "error");
       return;
     }
-    if (!teachingMethod.trim()) {
-      Swal.fire("오류", "수업 실행 방법을 입력해주세요.", "error");
+    if (!teachingMethod.trim() || teachingMethod.trim().length < 200) {
+      Swal.fire("오류", "수업 실행 방법은 최소 200자 이상 입력해주세요.", "error");
       return;
     }
-    if (!expectedOutcomes.trim()) {
-      Swal.fire("오류", "수업 결과물 예측을 입력해주세요.", "error");
+    if (!expectedOutcomes.trim() || expectedOutcomes.trim().length < 200) {
+      Swal.fire("오류", "수업 결과물 예측은 최소 200자 이상 입력해주세요.", "error");
       return;
     }
 
@@ -168,7 +168,7 @@ export default function Home() {
             />
             <button
               type="button"
-              onClick={() => Swal.fire("학습주제 분석 및 수업 계획", "학습 주제를 분석하고 이에 기반한 수업 계획을 작성하세요. 목표, 내용, 방법 등을 포함합니다.")}
+              onClick={() => Swal.fire("학습주제 분석 및 수업 계획", "학습 주제를 분석하고 이에 기반한 수업 계획을 작성하세요. 목표, 내용, 방법 등을 포함합니다. (최소 200자)")}
               className="mt-1 text-sm text-blue-500 hover:underline"
             >
               도움말
@@ -185,7 +185,7 @@ export default function Home() {
             />
             <button
               type="button"
-              onClick={() => Swal.fire("수업 실행 방법", "수업을 진행하는 구체적인 방법과 절차를 설명하세요. 활동, 도구, 시간 배분 등을 포함합니다.")}
+              onClick={() => Swal.fire("수업 실행 방법", "수업을 진행하는 구체적인 방법과 절차를 설명하세요. 활동, 도구, 시간 배분 등을 포함합니다. (최소 200자)")}
               className="mt-1 text-sm text-blue-500 hover:underline"
             >
               도움말
@@ -202,7 +202,7 @@ export default function Home() {
             />
             <button
               type="button"
-              onClick={() => Swal.fire("수업 결과물 예측", "수업 후 학생들이 얻을 수 있는 결과물이나 성취도를 예측하세요. 평가 기준, 기대 효과 등을 포함합니다.")}
+              onClick={() => Swal.fire("수업 결과물 예측", "수업 후 학생들이 얻을 수 있는 결과물이나 성취도를 예측하세요. 평가 기준, 기대 효과 등을 포함합니다. (최소 200자)")}
               className="mt-1 text-sm text-blue-500 hover:underline"
             >
               도움말
