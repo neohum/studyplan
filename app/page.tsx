@@ -8,9 +8,9 @@ export default function Home() {
   const [subject, setSubject] = useState("");
   const [period, setPeriod] = useState("");
   const [topic, setTopic] = useState("");
-  const [lessonPlan, setLessonPlan] = useState("");
-  const [teachingMethod, setTeachingMethod] = useState("");
-  const [expectedOutcomes, setExpectedOutcomes] = useState("");
+  const [lessonPlan, setLessonPlan] = useState("1) \n2) \n3) ");
+  const [teachingMethod, setTeachingMethod] = useState("1) \n2) \n3) ");
+  const [expectedOutcomes, setExpectedOutcomes] = useState("1) \n2) \n3) ");
   const [date] = useState(new Date().toLocaleString());
 
   useEffect(() => {
