@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function Home() {
   const [author, setAuthor] = useState("");
@@ -11,6 +11,19 @@ export default function Home() {
   const [teachingMethod, setTeachingMethod] = useState("");
   const [expectedOutcomes, setExpectedOutcomes] = useState("");
   const [date] = useState(new Date().toLocaleString());
+
+  useEffect(() => {
+    const savedAuthor = localStorage.getItem("author");
+    if (savedAuthor) {
+      setAuthor(savedAuthor);
+    }
+  }, []);
+
+  const handleAuthorChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setAuthor(value);
+    localStorage.setItem("author", value);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,7 +52,7 @@ export default function Home() {
             <input
               type="text"
               value={author}
-              onChange={(e) => setAuthor(e.target.value)}
+              onChange={handleAuthorChange}
               className="w-full p-2 border border-gray-300 rounded"
               required
             />
