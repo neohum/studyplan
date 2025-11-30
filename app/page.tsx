@@ -158,7 +158,7 @@ export default function Home() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1">학습주제 분석 및 수업 계획 <span className="text-red-500">*</span></label>
+            <label className="block text-sm font-medium mb-1">학습주제 분석 및 수업 계획 (최소 200자) <span className="text-red-500">*</span></label>
             <textarea
               value={lessonPlan}
               onChange={(e) => setLessonPlan(e.target.value)}
@@ -175,7 +175,7 @@ export default function Home() {
             </button>
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1">수업 실행 방법 <span className="text-red-500">*</span></label>
+            <label className="block text-sm font-medium mb-1">수업 실행 방법 (최소 200자) <span className="text-red-500">*</span></label>
             <textarea
               value={teachingMethod}
               onChange={(e) => setTeachingMethod(e.target.value)}
@@ -192,7 +192,7 @@ export default function Home() {
             </button>
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1">수업 결과물 예측 <span className="text-red-500">*</span></label>
+            <label className="block text-sm font-medium mb-1">수업 결과물 예측 (최소 200자) <span className="text-red-500">*</span></label>
             <textarea
               value={expectedOutcomes}
               onChange={(e) => setExpectedOutcomes(e.target.value)}
