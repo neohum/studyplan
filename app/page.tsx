@@ -158,7 +158,7 @@ export default function Home() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1">수업계획 <span className="text-red-500">*</span></label>
+            <label className="block text-sm font-medium mb-1">학습주제 분석 <span className="text-red-500">*</span></label>
             <textarea
               value={lessonPlan}
               onChange={(e) => setLessonPlan(e.target.value)}
