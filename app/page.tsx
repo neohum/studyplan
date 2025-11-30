@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Swal from "sweetalert2";
 
 export default function Home() {
   const [author, setAuthor] = useState("");
@@ -25,21 +26,32 @@ export default function Home() {
     localStorage.setItem("author", value);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const data = {
-      author,
-      subject,
-      period: parseInt(period),
-      topic,
-      date,
-      lessonPlan,
-      teachingMethod,
-      expectedOutcomes,
-    };
-    console.log("Study Plan Submitted:", data);
-    // Here you can save to a database or file
-    alert("수업 계획이 제출되었습니다!");
+    const result = await Swal.fire({
+      title: "제출 확인",
+      text: "수업 계획을 제출하시겠습니까?",
+      icon: "question",
+      showCancelButton: true,
+      confirmButtonText: "제출",
+      cancelButtonText: "취소",
+    });
+
+    if (result.isConfirmed) {
+      const data = {
+        author,
+        subject,
+        period: parseInt(period),
+        topic,
+        date,
+        lessonPlan,
+        teachingMethod,
+        expectedOutcomes,
+      };
+      console.log("Study Plan Submitted:", data);
+      // Here you can save to a database or file
+      Swal.fire("제출 완료!", "수업 계획이 성공적으로 제출되었습니다.", "success");
+    }
   };
 
   return (
