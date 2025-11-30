@@ -118,7 +118,6 @@ export default function Home() {
       setLessonPlan("1) \n2) \n3) \n추가 사항 입력");
       setTeachingMethod("1) \n2) \n3) \n추가 사항 입력");
       setExpectedOutcomes("1) \n2) \n3) \n추가 사항 입력");
-      setDate(new Date().toLocaleString());
     }
   };
 
