@@ -48,7 +48,9 @@ export default function Home() {
     doc.text("수업 결과물 예측:", 20, yPos + 10);
     const outcomeLines = doc.splitTextToSize(data.expectedOutcomes, 170);
     doc.text(outcomeLines, 20, yPos + 20);
-    doc.save("학습_주제_분석.pdf");
+    const dateStr = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
+    const fileName = `${data.author}_${dateStr}_${data.period}교시_${data.subject}.pdf`;
+    doc.save(fileName);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
