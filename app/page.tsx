@@ -166,6 +166,13 @@ export default function Home() {
               rows={4}
               required
             />
+            <button
+              type="button"
+              onClick={() => Swal.fire("학습주제 분석 및 수업 계획", "학습 주제를 분석하고 이에 기반한 수업 계획을 작성하세요. 목표, 내용, 방법 등을 포함합니다.")}
+              className="mt-1 text-sm text-blue-500 hover:underline"
+            >
+              도움말
+            </button>
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">수업 실행 방법 <span className="text-red-500">*</span></label>
@@ -176,6 +183,13 @@ export default function Home() {
               rows={4}
               required
             />
+            <button
+              type="button"
+              onClick={() => Swal.fire("수업 실행 방법", "수업을 진행하는 구체적인 방법과 절차를 설명하세요. 활동, 도구, 시간 배분 등을 포함합니다.")}
+              className="mt-1 text-sm text-blue-500 hover:underline"
+            >
+              도움말
+            </button>
           </div>
           <div>
             <label className="block text-sm font-medium mb-1">수업 결과물 예측 <span className="text-red-500">*</span></label>
@@ -186,6 +200,13 @@ export default function Home() {
               rows={4}
               required
             />
+            <button
+              type="button"
+              onClick={() => Swal.fire("수업 결과물 예측", "수업 후 학생들이 얻을 수 있는 결과물이나 성취도를 예측하세요. 평가 기준, 기대 효과 등을 포함합니다.")}
+              className="mt-1 text-sm text-blue-500 hover:underline"
+            >
+              도움말
+            </button>
           </div>
           <button
             type="submit"
