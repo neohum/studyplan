@@ -235,7 +235,7 @@ export default function Home() {
                     "강의-실습-토론": "1) 강의: 교사가 주요 개념을 설명합니다.\n2) 실습: 학생들이 직접 활동을 수행합니다.\n3) 토론: 그룹별 의견 공유와 토론을 진행합니다.\n추가 사항 입력",
                     "문제해결-협력-발표": "1) 문제 해결: 실제 문제를 제시하고 해결 과정을 안내합니다.\n2) 협력 학습: 팀별로 과제를 수행합니다.\n3) 발표: 결과를 공유하고 피드백을 제공합니다.\n추가 사항 입력",
                   };
-                  const { value: selectedKey } = await Swal.fire({
+                  const { value: selectedIndex } = await Swal.fire({
                     title: "수업 실행 방법 제안",
                     input: "select",
                     inputOptions: Object.keys(suggestions),
@@ -243,7 +243,9 @@ export default function Home() {
                     showCancelButton: true,
                     width: '600px',
                   });
-                  if (selectedKey) {
+                  if (selectedIndex !== undefined) {
+                    const keys = Object.keys(suggestions);
+                    const selectedKey = keys[parseInt(selectedIndex)];
                     setTeachingMethod(suggestions[selectedKey as keyof typeof suggestions]);
                   }
                 }}
