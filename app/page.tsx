@@ -341,28 +341,21 @@ export default function Home() {
                     "자기 주도 학습": "1) 학습 계획: 스스로 학습 계획을 세웁니다.\n2) 목표 설정: 학습 목표를 설정합니다.\n3) 성찰: 학습 과정을 반성합니다.\n추가 사항 입력",
                   };
                   const keys = Object.keys(suggestions);
-                  const selectedSuggestions: string[] = [];
-                  let continueSelecting = true;
-                  while (continueSelecting) {
-                    const { value: selectedIndex } = await Swal.fire({
-                      title: "수업 결과물 예측 제안 (여러 개 선택 가능)",
-                      input: "select",
-                      inputOptions: keys,
-                      inputPlaceholder: "제안을 선택하세요",
-                      showCancelButton: true,
-                      confirmButtonText: "선택",
-                      cancelButtonText: "완료",
-                      width: '600px',
-                    });
-                    if (selectedIndex !== undefined) {
-                      const selectedKey = keys[parseInt(selectedIndex)];
-                      selectedSuggestions.push(suggestions[selectedKey as keyof typeof suggestions]);
-                      keys.splice(parseInt(selectedIndex), 1); // Remove selected to avoid duplicate
-                    } else {
-                      continueSelecting = false;
+                  const html = keys.map(key => `<label><input type="checkbox" value="${key}"> ${key}</label><br>`).join('');
+                  const { value: selectedKeys } = await Swal.fire({
+                    title: "수업 결과물 예측 제안 (여러 개 선택 가능)",
+                    html: `<div id="checkboxes">${html}</div>`,
+                    showCancelButton: true,
+                    confirmButtonText: "선택",
+                    cancelButtonText: "취소",
+                    width: '600px',
+                    preConfirm: () => {
+                      const checked = Array.from(document.querySelectorAll('#checkboxes input:checked')).map(el => (el as HTMLInputElement).value);
+                      return checked;
                     }
-                  }
-                  if (selectedSuggestions.length > 0) {
+                  });
+                  if (selectedKeys && selectedKeys.length > 0) {
+                    const selectedSuggestions = selectedKeys.map(key => suggestions[key as keyof typeof suggestions]);
                     setExpectedOutcomes(selectedSuggestions.join('\n\n'));
                   }
                 }}
