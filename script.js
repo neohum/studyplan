@@ -187,51 +187,28 @@ async function handleExpectedOutcomesSuggestion() {
 function generatePDF(data) {
   const element = document.createElement('div');
   element.innerHTML = `
-    <div style="font-family: Arial, sans-serif; padding: 20px;">
-      <h1 style="text-align: center;">학습 주제 분석</h1>
-      <table border="1" style="width: 100%; border-collapse: collapse; margin-top: 20px;">
-        <tr>
-          <td style="padding: 8px; font-weight: bold; background-color: #f0f0f0; border: 1px solid black;">작성자</td>
-          <td style="padding: 8px; border: 1px solid black;">${data.author}</td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; font-weight: bold; background-color: #f0f0f0; border: 1px solid black;">과목</td>
-          <td style="padding: 8px; border: 1px solid black;">${data.subject}</td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; font-weight: bold; background-color: #f0f0f0; border: 1px solid black;">학년</td>
-          <td style="padding: 8px; border: 1px solid black;">${data.grade}학년</td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; font-weight: bold; background-color: #f0f0f0; border: 1px solid black;">교시</td>
-          <td style="padding: 8px; border: 1px solid black;">${data.period}교시</td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; font-weight: bold; background-color: #f0f0f0; border: 1px solid black;">학습주제</td>
-          <td style="padding: 8px; border: 1px solid black;">${data.topic}</td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; font-weight: bold; background-color: #f0f0f0; border: 1px solid black;">날짜</td>
-          <td style="padding: 8px; border: 1px solid black;">${data.date}</td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; font-weight: bold; background-color: #f0f0f0; border: 1px solid black;">학습주제 분석 및 수업 계획</td>
-          <td style="padding: 8px; white-space: pre-wrap; border: 1px solid black;">${data.lessonPlan}</td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; font-weight: bold; background-color: #f0f0f0; border: 1px solid black;">수업 실행 방법</td>
-          <td style="padding: 8px; white-space: pre-wrap; border: 1px solid black;">${data.teachingMethod}</td>
-        </tr>
-        <tr>
-          <td style="padding: 8px; font-weight: bold; background-color: #f0f0f0; border: 1px solid black;">수업 결과물 예측</td>
-          <td style="padding: 8px; white-space: pre-wrap; border: 1px solid black;">${data.expectedOutcomes}</td>
-        </tr>
-      </table>
+    <div style="font-family: Arial, sans-serif; padding: 20px; line-height: 1.5;">
+      <h1 style="text-align: center; margin-bottom: 30px;">학습 주제 분석</h1>
+      <div style="margin-bottom: 15px;"><strong>작성자:</strong> ${data.author}</div>
+      <div style="margin-bottom: 15px;"><strong>과목:</strong> ${data.subject}</div>
+      <div style="margin-bottom: 15px;"><strong>학년:</strong> ${data.grade}학년</div>
+      <div style="margin-bottom: 15px;"><strong>교시:</strong> ${data.period}교시</div>
+      <div style="margin-bottom: 15px;"><strong>학습주제:</strong> ${data.topic}</div>
+      <div style="margin-bottom: 15px;"><strong>날짜:</strong> ${data.date}</div>
+      <div style="margin-bottom: 20px; page-break-before: always;"><strong>학습주제 분석 및 수업 계획:</strong><br><pre style="white-space: pre-wrap; margin-top: 10px;">${data.lessonPlan}</pre></div>
+      <div style="margin-bottom: 20px; page-break-before: always;"><strong>수업 실행 방법:</strong><br><pre style="white-space: pre-wrap; margin-top: 10px;">${data.teachingMethod}</pre></div>
+      <div style="margin-bottom: 20px; page-break-before: always; page-break-after: always;"><strong>수업 결과물 예측:</strong><br><pre style="white-space: pre-wrap; margin-top: 10px;">${data.expectedOutcomes}</pre></div>
     </div>
   `;
   const dateStr = new Date().toISOString().split('T')[0];
   const fileName = `${data.author}_${dateStr}_${data.period}교시_${data.subject}.pdf`;
-  html2pdf().from(element).save(fileName);
+  html2pdf().set({
+    margin: 0.5,
+    filename: fileName,
+    html2canvas: { scale: 2 },
+    jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' },
+    pagebreak: { mode: 'css' }
+  }).from(element).save();
 }
 
 // 폼 제출 핸들러
