@@ -124,6 +124,14 @@ export default function Home() {
       Swal.fire("오류", "수업 결과물 예측은 최소 200자 이상 입력해주세요.", "error");
       return;
     }
+    if (teachingMethod.includes("[제안 받은 내용입니다. 학생이 직접 수정해주세요.]")) {
+      Swal.fire("오류", "제안 받은 수업 실행 방법을 바탕으로 내용을 수정해주세요.", "error");
+      return;
+    }
+    if (expectedOutcomes.includes("[제안 받은 내용입니다. 학생이 직접 수정해주세요.]")) {
+      Swal.fire("오류", "제안 받은 수업 결과물 예측을 바탕으로 내용을 수정해주세요.", "error");
+      return;
+    }
 
     // Confirmation dialog
     const result = await Swal.fire({
@@ -176,7 +184,7 @@ export default function Home() {
     if (selectedIndex !== undefined) {
       const keys = Object.keys(teachingMethodSuggestions);
       const selectedKey = keys[parseInt(selectedIndex)];
-      setTeachingMethod(teachingMethodSuggestions[selectedKey as keyof typeof teachingMethodSuggestions]);
+      setTeachingMethod(teachingMethodSuggestions[selectedKey as keyof typeof teachingMethodSuggestions] + "\n\n[제안 받은 내용입니다. 학생이 직접 수정해주세요.]");
     }
   };
 
@@ -198,7 +206,7 @@ export default function Home() {
     });
     if (selectedKeys && selectedKeys.length > 0) {
       const selectedSuggestions = selectedKeys.map(key => expectedOutcomesSuggestions[key as keyof typeof expectedOutcomesSuggestions]);
-      setExpectedOutcomes(selectedSuggestions.join('\n\n'));
+      setExpectedOutcomes(selectedSuggestions.join('\n\n') + "\n\n[제안 받은 내용입니다. 학생이 직접 수정해주세요.]");
     }
   };
 
