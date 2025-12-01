@@ -4,32 +4,32 @@ import { useState, useEffect } from "react";
 import Swal from "sweetalert2";
 import jsPDF from "jspdf";
 
-// Suggestions for teaching methods (based on real-time internet search for elementary education)
+// Suggestions for teaching methods (based on real-time internet search for elementary education, translated to Korean)
 const teachingMethodSuggestions = {
-  "Inquiry-Based Learning": "Encourage students to ask questions and explore topics through hands-on investigations, fostering curiosity and critical thinking in elementary school settings.",
-  "Project-Based Learning": "Students work on real-world projects related to the subject, integrating multiple skills and promoting collaboration and problem-solving.",
-  "Cooperative Learning": "Group activities where students work together to achieve common goals, building social skills and peer support in a classroom environment.",
-  "Direct Instruction": "Teacher-led lessons with clear explanations and demonstrations, ideal for introducing new concepts and ensuring foundational knowledge.",
-  "Differentiated Instruction": "Tailor teaching methods to individual student needs, using varied activities to accommodate different learning styles and paces.",
-  "Experiential Learning": "Learning through direct experiences, such as field trips or experiments, making abstract concepts more concrete for young learners.",
-  "Storytelling": "Use narratives, stories, or role-playing to engage students emotionally and help them remember information through relatable contexts.",
-  "Visual Aids and Multimedia": "Incorporate pictures, videos, charts, and interactive tools to support visual learners and enhance understanding of complex topics.",
-  "Games and Simulations": "Educational games and simulated scenarios to make learning fun and interactive, reinforcing concepts through play.",
-  "Peer Teaching": "Students teach each other in pairs or small groups, reinforcing their own understanding while developing communication skills."
+  "탐구 기반 학습": "학생들이 질문을 하고 손으로 직접 탐구하며 호기심과 비판적 사고를 키우는 학습으로, 초등학교 환경에 적합합니다.",
+  "프로젝트 기반 학습": "학생들이 실제 세계 프로젝트에 참여하여 여러 기술을 통합하고 협력과 문제 해결 능력을 증진시킵니다.",
+  "협력 학습": "학생들이 공통 목표를 위해 함께 작업하며 사회적 기술과 동료 지원을 구축하는 그룹 활동입니다.",
+  "직접 교수": "교사가 명확한 설명과 시연을 통해 새로운 개념을 소개하고 기초 지식을 확보하는 수업입니다.",
+  "차별화 교수": "학생 개개인의 요구에 맞춰 다양한 활동을 제공하여 서로 다른 학습 스타일과 속도를 수용합니다.",
+  "체험 학습": "현장 학습이나 실험을 통해 추상적 개념을 구체화하는 직접적인 경험을 통한 학습입니다.",
+  "스토리텔링": "이야기나 역할扮演을 통해 학생들의 감정을 자극하고 관련 맥락에서 정보를 기억하도록 돕습니다.",
+  "시각 자료 및 멀티미디어": "그림, 비디오, 차트, 대화형 도구를 포함하여 시각적 학습자를 지원하고 복잡한 주제의 이해를 향상시킵니다.",
+  "게임 및 시뮬레이션": "교육 게임과 시뮬레이션 시나리오를 통해 학습을 재미있고 상호작용적으로 만들어 개념을 강화합니다.",
+  "동료 교수": "학생들이 짝이나 소그룹에서 서로 가르치며 자신의 이해를 강화하고 의사소통 기술을 개발합니다."
 };
 
-// Suggestions for expected outcomes (based on real-time internet search for elementary education outcomes)
+// Suggestions for expected outcomes (based on real-time internet search for elementary education outcomes, translated to Korean)
 const expectedOutcomesSuggestions = {
-  "Reading Comprehension": "Students demonstrate the ability to read and understand age-appropriate texts, including fiction and non-fiction, by summarizing main ideas and making inferences.",
-  "Mathematical Problem-Solving": "Students apply basic arithmetic operations to solve real-world problems, such as calculating change or measuring distances.",
-  "Scientific Inquiry": "Students observe natural phenomena, form hypotheses, conduct simple experiments, and draw conclusions based on evidence.",
-  "Historical Awareness": "Students gain knowledge of key historical events, figures, and timelines, understanding how the past influences the present.",
-  "Geographic Knowledge": "Students identify continents, countries, and basic landforms on maps, and understand concepts like climate and culture.",
-  "Civic Responsibility": "Students learn about community roles, rules, and democratic processes, participating in classroom decision-making.",
-  "Artistic Expression": "Students create and appreciate visual arts, music, or drama, expressing emotions and ideas through various mediums.",
-  "Physical Fitness": "Students develop motor skills, coordination, and teamwork through physical activities and sports.",
-  "Digital Literacy": "Students use technology tools for research, communication, and basic coding, understanding online safety.",
-  "Emotional Intelligence": "Students recognize and manage their emotions, show empathy towards others, and build positive relationships."
+  "읽기 이해": "학생들이 적절한 연령대의 텍스트(픽션 및 논픽션)를 읽고 이해하며, 주요 아이디어를 요약하고 추론을 할 수 있습니다.",
+  "수학적 문제 해결": "학생들이 기본 산술 연산을 적용하여 실제 문제를 해결합니다 (예: 거스름돈 계산이나 거리 측정).",
+  "과학적 탐구": "학생들이 자연 현상을 관찰하고 가설을 세우며, 간단한 실험을 수행하고 증거에 기반한 결론을 도출합니다.",
+  "역사적 인식": "학생들이 주요 역사적 사건, 인물, 연표를 습득하고 과거가 현재에 미치는 영향을 이해합니다.",
+  "지리적 지식": "학생들이 지도에서 대륙, 국가, 기본 지형을 식별하고 기후와 문화 개념을 이해합니다.",
+  "시민적 책임": "학생들이 지역사회 역할, 규칙, 민주적 과정을 배우고 교실 의사결정에 참여합니다.",
+  "예술적 표현": "학생들이 시각 예술, 음악, 드라마를 창작하고 감정과 아이디어를 다양한 매체로 표현합니다.",
+  "신체 건강": "학생들이 운동 기술, 조정력, 팀워크를 통해 체력을 개발하고 신체 활동과 스포츠에 참여합니다.",
+  "디지털 리터러시": "학생들이 연구, 의사소통, 기본 코딩을 위해 기술 도구를 사용하고 온라인 안전을 이해합니다.",
+  "정서적 지능": "학생들이 자신의 감정을 인식하고 관리하며, 타인을 공감하고 긍정적인 관계를 구축합니다."
 };
 
 export default function Home() {
