@@ -44,11 +44,15 @@ export default function Home() {
   const [expectedOutcomes, setExpectedOutcomes] = useState("1) \n2) \n3) \n추가 사항 입력");
   const [date] = useState(new Date().toLocaleString());
 
-  // Load author from localStorage on mount
+  // Load author and grade from localStorage on mount
   useEffect(() => {
     const savedAuthor = localStorage.getItem("author");
     if (savedAuthor) {
       setAuthor(savedAuthor);
+    }
+    const savedGrade = localStorage.getItem("grade");
+    if (savedGrade) {
+      setGrade(savedGrade);
     }
   }, []);
 
@@ -252,7 +256,11 @@ export default function Home() {
             <label className="block text-sm font-medium mb-1">학년 <span className="text-red-500">*</span></label>
             <select
               value={grade}
-              onChange={(e) => setGrade(e.target.value)}
+              onChange={(e) => {
+                const value = e.target.value;
+                setGrade(value);
+                localStorage.setItem("grade", value);
+              }}
               className="w-full p-2 border border-gray-300 rounded"
               required
             >
