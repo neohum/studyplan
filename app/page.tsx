@@ -340,18 +340,30 @@ export default function Home() {
                     "협력 능력": "1) 팀워크: 팀원과 협력합니다.\n2) 역할 분담: 역할을 효과적으로 분담합니다.\n3) 공동 목표 달성: 팀 목표를 달성합니다.\n추가 사항 입력",
                     "자기 주도 학습": "1) 학습 계획: 스스로 학습 계획을 세웁니다.\n2) 목표 설정: 학습 목표를 설정합니다.\n3) 성찰: 학습 과정을 반성합니다.\n추가 사항 입력",
                   };
-                  const { value: selectedIndex } = await Swal.fire({
-                    title: "수업 결과물 예측 제안",
-                    input: "select",
-                    inputOptions: Object.keys(suggestions),
-                    inputPlaceholder: "제안을 선택하세요",
-                    showCancelButton: true,
-                    width: '600px',
-                  });
-                  if (selectedIndex !== undefined) {
-                    const keys = Object.keys(suggestions);
-                    const selectedKey = keys[parseInt(selectedIndex)];
-                    setExpectedOutcomes(suggestions[selectedKey as keyof typeof suggestions]);
+                  const keys = Object.keys(suggestions);
+                  const selectedSuggestions: string[] = [];
+                  let continueSelecting = true;
+                  while (continueSelecting) {
+                    const { value: selectedIndex } = await Swal.fire({
+                      title: "수업 결과물 예측 제안 (여러 개 선택 가능)",
+                      input: "select",
+                      inputOptions: keys,
+                      inputPlaceholder: "제안을 선택하세요",
+                      showCancelButton: true,
+                      confirmButtonText: "선택",
+                      cancelButtonText: "완료",
+                      width: '600px',
+                    });
+                    if (selectedIndex !== undefined) {
+                      const selectedKey = keys[parseInt(selectedIndex)];
+                      selectedSuggestions.push(suggestions[selectedKey as keyof typeof suggestions]);
+                      keys.splice(parseInt(selectedIndex), 1); // Remove selected to avoid duplicate
+                    } else {
+                      continueSelecting = false;
+                    }
+                  }
+                  if (selectedSuggestions.length > 0) {
+                    setExpectedOutcomes(selectedSuggestions.join('\n\n'));
                   }
                 }}
                 className="text-sm text-green-500 hover:underline"
