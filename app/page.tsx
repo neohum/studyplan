@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Swal from "sweetalert2";
-import jsPDF from "jspdf";
+import html2pdf from 'html2pdf.js';
 
 // Suggestions for teaching methods (based on real-time internet search for elementary education, translated to Korean)
 const teachingMethodSuggestions = {
@@ -59,32 +59,29 @@ export default function Home() {
     localStorage.setItem("author", value);
   };
 
-  // Generate PDF from form data
+  // Generate PDF from form data using html2pdf for better Korean support
   const generatePDF = (data: any) => {
-    const doc = new jsPDF();
-    doc.setFontSize(16);
-    doc.text("학습 주제 분석", 20, 20);
-    doc.setFontSize(12);
-    doc.text(`작성자: ${data.author}`, 20, 40);
-    doc.text(`과목: ${data.subject}`, 20, 50);
-    doc.text(`학년: ${data.grade}학년`, 20, 60);
-    doc.text(`교시: ${data.period}교시`, 20, 70);
-    doc.text(`학습주제: ${data.topic}`, 20, 70);
-    doc.text(`날짜: ${data.date}`, 20, 80);
-    doc.text("학습주제 분석 및 수업 계획:", 20, 100);
-    const lessonLines = doc.splitTextToSize(data.lessonPlan, 170);
-    doc.text(lessonLines, 20, 110);
-    let yPos = 110 + lessonLines.length * 5;
-    doc.text("수업 실행 방법:", 20, yPos + 10);
-    const methodLines = doc.splitTextToSize(data.teachingMethod, 170);
-    doc.text(methodLines, 20, yPos + 20);
-    yPos += 20 + methodLines.length * 5;
-    doc.text("수업 결과물 예측:", 20, yPos + 10);
-    const outcomeLines = doc.splitTextToSize(data.expectedOutcomes, 170);
-    doc.text(outcomeLines, 20, yPos + 20);
+    const element = document.createElement('div');
+    element.innerHTML = `
+      <div style="font-family: Arial, sans-serif; padding: 20px;">
+        <h1 style="text-align: center;">학습 주제 분석</h1>
+        <p><strong>작성자:</strong> ${data.author}</p>
+        <p><strong>과목:</strong> ${data.subject}</p>
+        <p><strong>학년:</strong> ${data.grade}학년</p>
+        <p><strong>교시:</strong> ${data.period}교시</p>
+        <p><strong>학습주제:</strong> ${data.topic}</p>
+        <p><strong>날짜:</strong> ${data.date}</p>
+        <h2>학습주제 분석 및 수업 계획:</h2>
+        <p>${data.lessonPlan.replace(/\n/g, '<br>')}</p>
+        <h2>수업 실행 방법:</h2>
+        <p>${data.teachingMethod.replace(/\n/g, '<br>')}</p>
+        <h2>수업 결과물 예측:</h2>
+        <p>${data.expectedOutcomes.replace(/\n/g, '<br>')}</p>
+      </div>
+    `;
     const dateStr = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
     const fileName = `${data.author}_${dateStr}_${data.period}교시_${data.subject}.pdf`;
-    doc.save(fileName);
+    html2pdf().from(element).save(fileName);
   };
 
   // Handle form submission with validation
