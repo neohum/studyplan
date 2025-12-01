@@ -69,18 +69,44 @@ export default function Home() {
     element.innerHTML = `
       <div style="font-family: Arial, sans-serif; padding: 20px;">
         <h1 style="text-align: center;">학습 주제 분석</h1>
-        <p><strong>작성자:</strong> ${data.author}</p>
-        <p><strong>과목:</strong> ${data.subject}</p>
-        <p><strong>학년:</strong> ${data.grade}학년</p>
-        <p><strong>교시:</strong> ${data.period}교시</p>
-        <p><strong>학습주제:</strong> ${data.topic}</p>
-        <p><strong>날짜:</strong> ${data.date}</p>
-        <h2>학습주제 분석 및 수업 계획:</h2>
-        <p>${data.lessonPlan.replace(/\n/g, '<br>')}</p>
-        <h2>수업 실행 방법:</h2>
-        <p>${data.teachingMethod.replace(/\n/g, '<br>')}</p>
-        <h2>수업 결과물 예측:</h2>
-        <p>${data.expectedOutcomes.replace(/\n/g, '<br>')}</p>
+        <table border="1" style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+          <tr>
+            <td style="padding: 8px; font-weight: bold; background-color: #f0f0f0;">작성자</td>
+            <td style="padding: 8px;">${data.author}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; font-weight: bold; background-color: #f0f0f0;">과목</td>
+            <td style="padding: 8px;">${data.subject}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; font-weight: bold; background-color: #f0f0f0;">학년</td>
+            <td style="padding: 8px;">${data.grade}학년</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; font-weight: bold; background-color: #f0f0f0;">교시</td>
+            <td style="padding: 8px;">${data.period}교시</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; font-weight: bold; background-color: #f0f0f0;">학습주제</td>
+            <td style="padding: 8px;">${data.topic}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; font-weight: bold; background-color: #f0f0f0;">날짜</td>
+            <td style="padding: 8px;">${data.date}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; font-weight: bold; background-color: #f0f0f0;">학습주제 분석 및 수업 계획</td>
+            <td style="padding: 8px; white-space: pre-wrap;">${data.lessonPlan}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; font-weight: bold; background-color: #f0f0f0;">수업 실행 방법</td>
+            <td style="padding: 8px; white-space: pre-wrap;">${data.teachingMethod}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px; font-weight: bold; background-color: #f0f0f0;">수업 결과물 예측</td>
+            <td style="padding: 8px; white-space: pre-wrap;">${data.expectedOutcomes}</td>
+          </tr>
+        </table>
       </div>
     `;
     const dateStr = new Date().toISOString().split('T')[0]; // YYYY-MM-DD
