@@ -2,7 +2,7 @@
 const nextConfig = {
   output: 'export',
   trailingSlash: true,
-  assetPrefix: '/static',
+  assetPrefix: '/assets2',
   experimental: {
     inlineCss: true,
   },
