@@ -230,19 +230,21 @@ export default function Home() {
               <button
                 type="button"
                 onClick={async () => {
-                  const { value: selected } = await Swal.fire({
+                  const suggestions = {
+                    "도입-본-마무리": "1) 도입 활동: 학습 주제를 소개하고 학생들의 관심을 유발합니다.\n2) 본 활동: 그룹 토론과 실습을 통해 개념을 탐구합니다.\n3) 마무리 활동: 학습 내용을 정리하고 평가합니다.\n추가 사항 입력",
+                    "강의-실습-토론": "1) 강의: 교사가 주요 개념을 설명합니다.\n2) 실습: 학생들이 직접 활동을 수행합니다.\n3) 토론: 그룹별 의견 공유와 토론을 진행합니다.\n추가 사항 입력",
+                    "문제해결-협력-발표": "1) 문제 해결: 실제 문제를 제시하고 해결 과정을 안내합니다.\n2) 협력 학습: 팀별로 과제를 수행합니다.\n3) 발표: 결과를 공유하고 피드백을 제공합니다.\n추가 사항 입력",
+                  };
+                  const { value: selectedKey } = await Swal.fire({
                     title: "수업 실행 방법 제안",
                     input: "select",
-                    inputOptions: {
-                      "1": "1) 도입 활동: 학습 주제를 소개하고 학생들의 관심을 유발합니다.\n2) 본 활동: 그룹 토론과 실습을 통해 개념을 탐구합니다.\n3) 마무리 활동: 학습 내용을 정리하고 평가합니다.\n추가 사항 입력",
-                      "2": "1) 강의: 교사가 주요 개념을 설명합니다.\n2) 실습: 학생들이 직접 활동을 수행합니다.\n3) 토론: 그룹별 의견 공유와 토론을 진행합니다.\n추가 사항 입력",
-                      "3": "1) 문제 해결: 실제 문제를 제시하고 해결 과정을 안내합니다.\n2) 협력 학습: 팀별로 과제를 수행합니다.\n3) 발표: 결과를 공유하고 피드백을 제공합니다.\n추가 사항 입력",
-                    },
+                    inputOptions: Object.keys(suggestions),
                     inputPlaceholder: "제안을 선택하세요",
                     showCancelButton: true,
+                    width: '600px',
                   });
-                  if (selected) {
-                    setTeachingMethod(selected);
+                  if (selectedKey) {
+                    setTeachingMethod(suggestions[selectedKey as keyof typeof suggestions]);
                   }
                 }}
                 className="text-sm text-green-500 hover:underline"
