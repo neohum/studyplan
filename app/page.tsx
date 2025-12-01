@@ -140,8 +140,8 @@ export default function Home() {
       Swal.fire("오류", "학습주제를 입력해주세요.", "error");
       return;
     }
-    if (!lessonPlan.trim() || lessonPlan.trim().length < 200) {
-      Swal.fire("오류", "학습주제 분석 및 수업 계획은 최소 200자 이상 입력해주세요.", "error");
+    if (!lessonPlan.trim() || lessonPlan.trim().length < 100) {
+      Swal.fire("오류", "학습주제 분석 및 수업 계획은 최소 100자 이상 입력해주세요.", "error");
       return;
     }
     if (!teachingMethod.trim() || teachingMethod.trim().length < 100) {
@@ -344,7 +344,7 @@ export default function Home() {
 
           {/* Lesson Plan Field */}
           <div>
-            <label className="block text-sm font-medium mb-1">학습주제 분석 및 수업 계획 (최소 200자) <span className="text-red-500">*</span></label>
+            <label className="block text-sm font-medium mb-1">학습주제 분석 및 수업 계획 (최소 100자) <span className="text-red-500">*</span></label>
             <textarea
               value={lessonPlan}
               onChange={(e) => setLessonPlan(e.target.value)}
@@ -354,7 +354,7 @@ export default function Home() {
             />
             <button
               type="button"
-              onClick={() => Swal.fire("학습주제 분석 및 수업 계획", "학습 주제를 분석하고 이에 기반한 수업 계획을 작성하세요. 목표, 내용, 방법 등을 포함합니다. (최소 200자)")}
+              onClick={() => Swal.fire("학습주제 분석 및 수업 계획", "학습 주제를 분석하고 이에 기반한 수업 계획을 작성하세요. 목표, 내용, 방법 등을 포함합니다. (최소 100자)")}
               className="mt-1 text-sm text-blue-500 hover:underline"
             >
               도움말
