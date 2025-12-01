@@ -204,14 +204,14 @@ export default function Home() {
   // Handle suggestion for expected outcomes
   const handleExpectedOutcomesSuggestion = async () => {
     const keys = Object.keys(expectedOutcomesSuggestions);
-    const html = keys.map(key => `<label><input type="checkbox" value="${key}"> ${key}</label><br>`).join('');
+    const html = keys.map(key => `<label style="display: block; padding: 5px; border: 1px solid #ccc; border-radius: 4px;"><input type="checkbox" value="${key}"> ${key}</label>`).join('');
     const { value: selectedKeys } = await Swal.fire({
       title: "수업 결과물 예측 제안 (여러 개 선택 가능)",
-      html: `<div id="checkboxes">${html}</div>`,
+      html: `<div id="checkboxes" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; max-height: 400px; overflow-y: auto;">${html}</div>`,
       showCancelButton: true,
       confirmButtonText: "선택",
       cancelButtonText: "취소",
-      width: '600px',
+      width: '700px',
       preConfirm: () => {
         const checked = Array.from(document.querySelectorAll('#checkboxes input:checked')).map(el => (el as HTMLInputElement).value);
         return checked;
